@@ -1,0 +1,34 @@
+// status component styles
+
+.status-box {
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+// small colored circle next to status text
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #999;
+  margin-right: 6px;
+}
+
+// when online the dot turns green
+.dot.online {
+    background: #2ecc71;
+}
+
+// green text when online
+.online-text {
+    color: green;
+}
+
+button{
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}

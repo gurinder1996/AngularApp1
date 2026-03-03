@@ -1,0 +1,15 @@
+<!-- status component template -->
+<!-- shows online/offline with a colored dot indicator -->
+<div class="status-box">
+  <p>
+    Status:
+    <!-- green dot when online, grey when offline -->
+    <span class="dot" [class.online]="(isOnline$ | async)?.isOnline"></span>
+    <strong [class.online-text]="(isOnline$ | async)?.isOnline">
+      {{ (isOnline$ | async)?.isOnline ? 'Online' : 'Offline' }}
+    </strong>
+  </p>
+
+  <!-- toggle button to switch between online and offline -->
+  <button (click)="toggle()">Toggle Status</button>
+</div>

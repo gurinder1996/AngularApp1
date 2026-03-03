@@ -1,0 +1,27 @@
+<!-- bio component - view and edit the user bio -->
+<!-- uses async pipe to subscribe to user observable -->
+<section *ngIf="user$ | async as user" class="bio">
+
+  <h3>About Me</h3>
+
+  <!-- view mode - just show the bio text -->
+  <p *ngIf="!editing">
+    {{ user.bio }}
+  </p>
+
+  <!-- edit mode - textarea with two way binding -->
+  <div *ngIf="editing">
+    <textarea [(ngModel)]="newBio" rows="4" maxlength="200"></textarea>
+    <!-- character counter so user knows how much they typed -->
+    <div class="char-count">{{ newBio.length }}/200</div>
+    <br>
+    <button (click)="saveBio()">Save</button>
+    <button (click)="cancelEdit(user)">Cancel</button>
+  </div>
+
+  <!-- edit button only shows when not editing -->
+  <button *ngIf="!editing" (click)="startEdit(user)">
+    Edit Bio
+  </button>
+
+</section>

@@ -1,0 +1,10 @@
+<!-- user card component template -->
+<!-- displays profile picture, name, age, email and role -->
+<div class="card">
+    <img [src]="user.profilePicture" alt="Profile Picture" />
+    <h2>{{ user.name }}</h2>
+    <p>Age: {{ user.age }}</p>
+    <p class="email">{{ user.email }}</p>
+    <!-- role badge using union type from interface -->
+    <p class="role-badge">{{ user.role }}</p>
+</div>
